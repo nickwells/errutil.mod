@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestErrListDiffs(t *testing.T) {
@@ -106,6 +106,6 @@ func TestErrListDiffs(t *testing.T) {
 
 	for _, tc := range testCases {
 		diffs := errListDiffs(tc.name, tc.list1, tc.list2)
-		testhelper.DiffStringSlice(t, tc.IDStr(), "diffs", diffs, tc.expDiffs)
+		testhelper.DiffSliceString(t, tc.IDStr(), "diffs", diffs, tc.expDiffs)
 	}
 }
